@@ -36,7 +36,7 @@
 
 ## 仓库与运行边界
 
-- `client/`：React + TypeScript 网页客户端。进入目录运行 `npm ci`、`npm run build` 可构建前端；完整业务需连接独立配置的后端。
+- `client/`：React + TypeScript 网页客户端。使用 Node.js 24 LTS（最低 24.15.0）进入目录运行 `npm ci`、`npm run build`；完整业务需连接独立配置的后端。生成的 API 类型已入库，普通构建不必运行 `npm run generate:api`；该命令依赖未随仓库发布的 OpenAPI 快照。
 - `src/`、`alembic/`：Python 后端、业务接口及数据库迁移。依赖以 `pyproject.toml`、`requirements.txt` 和锁定清单为准。
 - `android-companion/`：Android 配套源码；未包含 Gradle Wrapper 二进制。
 - 该快照来自「正式交付修复」源码树，Python 为 `1.0.0rc13`，Web 为 `1.0.0-rc34.14-delivery-repair`。不声明与后续验收安装包等价。
