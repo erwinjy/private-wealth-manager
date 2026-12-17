@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>家庭财富 · 手机传图</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f2e8;--ink:#27352f;--jade:#2f6557;--muted:#756f64;--line:#d9d0bf}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 90% 0,#fffdf6,transparent 38%),var(--paper);color:var(--ink);font:16px/1.55 system-ui,"Noto Sans SC",sans-serif}
+    main{max-width:560px;margin:auto;padding:48px 22px 70px}.eyebrow{font-size:11px;letter-spacing:.14em;color:var(--muted)}h1{font-family:Georgia,"Noto Serif SC",serif;font-size:38px;line-height:1.16;margin:8px 0 16px}p{color:var(--muted)}section{margin-top:28px;padding:24px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.55)}label{display:grid;gap:9px;font-weight:650}.picker{min-height:54px;border:1px dashed #86a392;border-radius:13px;padding:16px;background:#fffdf8}input{width:100%;font:inherit}button{width:100%;min-height:50px;margin-top:16px;border:0;border-radius:11px;background:var(--jade);color:#fff;font:inherit;font-weight:700}button:disabled{opacity:.45}.status{margin-top:18px;padding:13px;border-radius:10px;background:#edf1e8;color:var(--jade);min-height:48px}.status.error{background:#f8e8e2;color:#913f32}.fine{font-size:12px}.badge{display:inline-block;padding:5px 9px;border-radius:99px;background:#e0ebe4;font-size:11px;color:var(--jade)}:focus-visible{outline:3px solid #b97b35;outline-offset:3px}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important}}
+  </style>
+</head>
+<body>
+<main>
+  <span class="eyebrow">扫码传图</span>
+  <h1>手机传图</h1>
+  <p>文件保存在你的 NAS。如果已在软件中确认来源平台，上传后会自动识别并同步；需要补充的信息会在软件中提示。</p>
+  <span class="badge" id="session-state">正在验证会话</span>
+  <section aria-labelledby="upload-title">
+    <h2 id="upload-title">选择图片或文件</h2>
+    <label class="picker">可一次选择多张图片
+      <input id="file" type="file" multiple accept="image/png,image/jpeg,image/webp,application/pdf,application/json,text/csv,.xlsx,.xls">
+    </label>
+    <button id="upload" type="button" disabled>上传到财务收件箱</button>
+    <div id="status" class="status" role="status" aria-live="polite">正在检查二维码是否有效。</div>
+    <ol id="results" aria-label="逐个文件上传结果" aria-live="polite"></ol>
+  </section>
+  <p class="fine">每个文件最大 30 MB。支持 JPG、PNG、WebP 图片及 PDF、JSON、CSV 文件。二维码过期后，请在电脑端重新生成并扫码。</p>
+</main>
+<script>
+(() => {
+  const token = new URLSearchParams(location.hash.replace(/^#/, '')).get('token') || '';
+  history.replaceState(null, '', location.pathname);
+  const file = document.getElementById('file');
+  const upload = document.getElementById('upload');
+  const status = document.getElementById('status');
+  const badge = document.getElementById('session-state');
+  const results = document.getElementById('results');
+  let active = false, busy = false, finished = false;
+  const setStatus = (message, error=false) => { status.textContent=message; status.className='status'+(error?' error':''); };
+  const controls = () => { file.disabled=busy||!active; upload.disabled=busy||finished||!active||!file.files.length; };
+  function unavailable(state) {
+    active=false;finished=true;controls();
+    const expired=state==='EXPIRED',revoked=state==='REVOKED';
+    badge.textContent=expired?'二维码已过期':revoked?'已停止接收':'二维码不可用';
+    setStatus(expired?'二维码已过期，请在电脑端点击“刷新二维码”，再重新扫码。':revoked?'电脑端已停止接收，请重新生成二维码后扫码。':'二维码已失效，请在电脑端点击“刷新二维码”，再重新扫码。',true);
+  }
+  async function state(instruct=false) {
+    if (!token) { unavailable('INVALID');return false; }
+    const response=await fetch(`${location.pathname}/state`,{credentials:'omit',headers:{'X-Receive-Token':token}});
+    const body=await response.json();
+    if(!response.ok) { unavailable(body.error?.details?.status);return false; }
+    if(body.data.status!=='ACTIVE') { unavailable(body.data.status);return false; }
+    active=true;badge.textContent=`可上传 · 到期 ${new Date(body.data.expires_at).toLocaleTimeString()}`;controls();
+    if(instruct)setStatus('二维码有效，可一次选择多张图片，再点击上传。');
+    return true;
+  }
+  file.addEventListener('change',()=>{finished=false;controls();});
+  upload.addEventListener('click',async()=>{
+    if(busy||!active||!file.files.length)return;
+    const selected=Array.from(file.files);busy=true;controls();results.replaceChildren();
+    let received=0,failed=0,stopped=false;
+    try {
+      if(!await state())return;
+      for(let i=0;i<selected.length;i++) {
+        const current=selected[i],row=document.createElement('li');results.append(row);
+        row.textContent=`${current.name}：等待上传`;
+        if(current.size===0||current.size>30*1024*1024) {failed++;row.textContent=`${current.name}：未上传，文件须非空且不超过 30 MB。`;continue;}
+        setStatus(`正在上传第 ${i+1}/${selected.length} 个文件…`);row.textContent=`${current.name}：正在上传`;
+        const data=new FormData();data.append('file',current);
+        let response,body;
+        try {
+          response=await fetch(`${location.pathname}/files`,{method:'POST',credentials:'omit',headers:{'X-Receive-Token':token},body:data});
+          body=await response.json();
+        } catch(error) {
+          failed++;stopped=true;row.textContent=`${current.name}：上传结果未确认，请先在电脑端查看是否收到。`;
+          setStatus(`连接中断，已确认收到 ${received} 个文件。请先查看电脑端收件箱，再重新扫码补传未收到的文件。`,true);break;
+        }
+        if(response.ok) {received++;row.textContent=`${current.name}：已收到`;}
+        else {
+          failed++;row.textContent=`${current.name}：未收到`;
+          if(response.status===409&&['EXPIRED','REVOKED','COMPLETED'].includes(body.error?.details?.status)) {unavailable(body.error.details.status);stopped=true;break;}
+          if(response.status>=500) {stopped=true;setStatus('服务器暂时无法确认上传结果，请先查看电脑端收件箱，再补传未收到的文件。',true);break;}
+          row.textContent=`${current.name}：未收到，请检查文件格式和大小。`;
+        }
+      }
+      if(!stopped)setStatus(`本次已收到 ${received} 个文件${failed?`，${failed} 个未上传成功`:''}。请回到软件查看识别与同步结果。`,failed>0);
+    } catch(error) {setStatus('连接失败，请检查手机网络后重新扫码。',true);}
+    finally {busy=false;finished=true;file.value='';controls();}
+  });
+  state(true).catch(()=>{active=false;controls();setStatus('连接失败，请检查手机网络后重新扫码。',true);});
+  const timer=setInterval(()=>{if(!busy&&active&&!finished)state().catch(()=>{});},5000);
+  window.addEventListener('pagehide',()=>clearInterval(timer),{once:true});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "candidate": "PrivateWealthManager-1.0-RC34.7-delivery-closure-candidate",
+  "application_version": "1.0.0-rc34.7",
+  "input_baseline": "RC34.6",
+  "infrastructure_candidate": "PrivateWealthManager-1.0-RC17",
+  "core_baseline": "RC7",
+  "core_schema": 14,
+  "api_version": "v1"
+}

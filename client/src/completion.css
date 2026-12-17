@@ -1,0 +1,37 @@
+/* Flow with content: no fixed-height financial text or hidden overflow. */
+.module-records article { padding-block:1.5rem; border-bottom:1px solid var(--line,#dcd6c8); }
+.module-records article header {display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;}
+.module-records h2,.module-records p,.module-records dd,.plain-detail dd,.account-row b,.inbox-row b {overflow-wrap:anywhere;min-width:0;}
+.module-records dl {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;}
+.module-records dd {margin:0;line-height:1.65;}
+.declaration-editor label:has(input[type=checkbox]) {display:flex;align-items:flex-start;gap:.75rem;}
+.declaration-editor input[type=checkbox] {width:1.25rem;min-width:1.25rem;margin-top:.25rem;}
+/* Keep focus and activation stable in tall forms, especially on touch screens.
+   Smooth document scrolling can move a button beneath an input during a tap. */
+html:has(.declaration-editor) {scroll-behavior:auto;}
+.declaration-editor input,.declaration-editor select,.declaration-editor button {scroll-margin-block:6rem;}
+@media(max-width:650px){
+  /* Leave scroll room below long forms so a focused last input and the action
+     can both be reached without the mobile visual viewport panning over them. */
+  .page:has(.declaration-editor){padding-bottom:max(70px,50dvh);}
+}
+.page nav[aria-label$=分页] {display:flex;flex-wrap:wrap;gap:1rem;padding-block:1rem;}
+.platform-confirmation,.import-outcome,.import-issues,.import-supplement {padding:1.25rem;margin-block:1rem;border:1px solid var(--border,#d8dfda);border-radius:1rem;background:var(--surface,#fff);}
+.platform-confirmation label,.automatic-import-detail label {display:grid;gap:.4rem;margin-block:.8rem;max-width:34rem;}
+.platform-confirmation select,.automatic-import-detail input,.automatic-import-detail select {min-height:2.75rem;padding:.6rem;border:1px solid #bdc9c1;border-radius:.5rem;max-width:100%;}
+.platform-confirmation button {margin-top:.6rem;}
+.import-list-row {display:flex;align-items:center;gap:.8rem;border-bottom:1px solid #e3e8e4;}
+.import-list-row>.inbox-row {flex:1;min-width:0;border:0;}
+.import-list-row>input {width:1.25rem;height:1.25rem;flex-shrink:0;}
+.import-counts {display:flex;flex-wrap:wrap;gap:1rem;}
+.import-counts span {padding:.5rem .8rem;background:#eef4ef;border-radius:.5rem;}
+.import-record {padding:1rem 0;border-bottom:1px solid #dde5df;}
+.import-record>div:first-child {display:flex;flex-wrap:wrap;gap:.6rem 1rem;}
+.import-record small {flex-basis:100%;overflow-wrap:anywhere;}
+.automatic-import-detail>p {display:flex;flex-wrap:wrap;gap:1rem;align-items:center;}
+.automatic-import-detail details {padding:1rem;border:1px solid #dce5de;border-radius:.6rem;margin-block:1rem;}
+.import-issues p {overflow-wrap:anywhere;}
+.import-source-preview {min-width:0;max-width:100%;margin-block:1rem;}
+.import-source-preview img {display:block;max-width:100%;height:auto;margin-block:1rem;}
+.import-source-preview iframe {display:block;width:100%;min-height:32rem;border:1px solid #dce5de;margin-block:1rem;}
+@media(max-width:650px){.module-records dl{grid-template-columns:minmax(0,1fr);}}

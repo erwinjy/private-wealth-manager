@@ -1,0 +1,16 @@
+{
+  "candidate":"PrivateWealthManager-1.0-RC16",
+  "backend":"PrivateWealthManager-1.0-RC13",
+  "schema":14,
+  "policy":"server_registry_and_route_contract_intersection",
+  "capabilities":{
+    "family_wealth_map":{"server":"ui.wealth_map","available":true},
+    "manual_correction":{"server":"core.correction","available":true},
+    "liability_read":{"server":"api.liabilities","available":true},
+    "financial_inbox":{"server":"api.inbox","available":true,"parser_stage":"S07","parser_enabled":false},
+    "phone_receive_session":{"server":"api.inbox_receive_session","available":true,"short_lived":true,"receive_only":true,"lan_host_must_be_configured":true},
+    "ai_gateway":{"available":false,"stage":"S12"},
+    "conversational_correction":{"available":false,"stage":"S13"},
+    "real_asset_engine":{"available":false,"stage":"S09"}
+  }
+}

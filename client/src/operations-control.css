@@ -1,0 +1,13 @@
+.ops-control{max-width:1120px;margin:0 auto;padding:clamp(1rem,3vw,2.5rem);color:#263e37;overflow-wrap:anywhere}
+.ops-control h1{font-size:clamp(2rem,4vw,3.5rem);line-height:1.2;margin:.6rem 0 1rem}
+.ops-control h2{margin-top:1.7rem}.ops-control p{line-height:1.65}
+.ops-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+.ops-facts>div{padding:1rem;background:rgba(255,253,247,.9);border:1px solid #cfc9bb;border-radius:12px;min-width:0}
+.ops-facts dt{font-size:.9rem;color:#536458}.ops-facts dd{margin:.45rem 0 0;line-height:1.5}
+.ops-agent-version{display:block;margin-top:.35rem;font-size:.85rem;line-height:1.5;color:#536458;overflow-wrap:anywhere}
+.ops-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.5rem 0}
+.ops-control button{padding:.65rem 1rem;border-radius:8px;border:1px solid #8c9e93;background:#fffdf7;color:#254f43;min-height:48px;white-space:normal;line-height:1.4}
+.ops-control button:disabled{color:#5c625d;background:#e9e6dc;cursor:not-allowed}.ops-control button:focus-visible{outline:3px solid #2f6756;outline-offset:3px}
+.ops-alert,.ops-confirm{padding:1rem;border:1px solid #b48e59;background:#fff7e8;border-radius:10px;color:#584329}
+.ops-control progress{width:100%;height:20px}.ops-control li{margin:.65rem 0;line-height:1.5}.ops-control code{word-break:break-all}
+@media(max-width:600px){.ops-facts{grid-template-columns:1fr}.ops-actions button{flex:1 1 44%}}

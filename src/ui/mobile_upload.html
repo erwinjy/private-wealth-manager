@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>传图到财富管家</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#284536;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:520px;margin:auto;padding:30px 22px 40px}.brand{font-size:13px;letter-spacing:2px;color:#728271;margin-bottom:28px}
+h1{font-size:29px;line-height:1.25;margin:0 0 12px}p{margin:0 0 20px;color:#718172;font-size:14px}
+.card{background:white;border:1px solid #e4e7dc;border-radius:20px;padding:22px;margin-top:22px}
+label{font-weight:600;display:block;margin:0 0 8px}select,input[type=date]{width:100%;font:inherit;color:#284536;background:#fafbf7;border:1px solid #dce3d5;border-radius:12px;padding:12px;margin:0 0 20px;min-height:48px}
+button,.picker{width:100%;font:inherit;border:0;border-radius:13px;padding:15px;cursor:pointer;text-align:center}
+.picker{background:#edf2e6;color:#365c41;border:1px dashed #afc3a3;display:block}.picker small{font-size:12px;font-weight:400;display:block;margin-top:5px}
+#files{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}#send{background:#2b6349;color:white;font-weight:600;margin-top:18px}button:disabled{opacity:.45;cursor:default}
+#queue{list-style:none;padding:0;margin:12px 0 0}.file{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #edf0e7}
+.thumb{width:45px;height:58px;object-fit:cover;border-radius:7px;background:#eef2e9}.file div{min-width:0;flex:1}.name{font-size:13px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.state{font-size:12px;color:#7d8b7e}.state.error{color:#9e432c}.state.done{color:#286d48}
+#notice{font-size:14px;padding:14px;border-radius:12px;background:#e9efdf;margin-top:20px;white-space:pre-line}#notice:empty{display:none}
+.hint{font-size:12px;color:#819080;margin-top:20px}.badge{display:inline-block;font-size:12px;background:#e6eedf;color:#3c6544;padding:5px 10px;border-radius:20px;margin-bottom:16px}
+footer{font-size:12px;text-align:center;color:#8a9588;margin-top:25px}.remove{width:auto;padding:5px 8px;background:#f2f3ed;font-size:12px}
+</style></head><body><main>
+<div class="brand">私人财富管家 · 手机传图</div>
+<span class="badge" id="connection">正在连接电脑…</span>
+<h1>截图选好了，<br>就交给电脑吧。</h1>
+<p>无需安装 App。选择账户和日期，多张截图一次传。<br>图片会保存在您的电脑，核对后才入账。</p>
+<section class="card">
+<label for="account">这次传给哪个账户？</label><select id="account" disabled><option>正在读取账户…</option></select>
+<label for="day">截图里的资产是哪一天的？</label><input type="date" id="day" disabled>
+<label for="files" class="picker" tabindex="0" id="pick">＋ 从相册选择截图<small>可以多选 · PNG / JPG / WebP · 单张 ≤ 30 MB</small></label>
+<input type="file" id="files" accept="image/png,image/jpeg,image/webp" multiple>
+<ul id="queue"></ul><button id="clear" hidden>清空已发送，继续下一批</button><button id="send" disabled>选择截图后发送</button>
+<div id="notice" role="status" aria-live="polite"></div>
+</section>
+<p class="hint">请保持电脑上的“手机传图”窗口开启，手机和电脑连接同一 Wi‑Fi。传输期间请保持页面在前台。多家银行或不同日期的截图，请分批选择账户上传。</p>
+<footer>局域网直传 · 仅在您自己的可信网络使用</footer>
+</main><script>
+const token=location.hash.slice(1);
+const $=id=>document.getElementById(id);
+let files=[], busy=false, connected=false;
+const storageKey="wealth-upload:"+location.host;
+// Keep credentials in this tab only; the URL fragment never reaches access logs.
+const credential=token||sessionStorage.getItem(storageKey)||"";
+if(token){sessionStorage.setItem(storageKey,token);history.replaceState(null,"",location.pathname);}
+function notice(message){$("notice").textContent=message;}
+function controls(){const pending=files.filter(f=>!f.sent).length;$("send").disabled=busy||!connected||!pending;
+$("send").textContent=busy?"正在传到电脑…":pending?"发送 "+pending+" 张截图":"选择截图后发送";
+$("account").disabled=busy||!connected;$("day").disabled=busy||!connected;$("files").disabled=busy;$("clear").hidden=!files.some(f=>f.sent);$("clear").disabled=busy;}
+async function connect(){try{
+const response=await fetch("/api/accounts",{headers:{"X-Upload-Token":credential},cache:"no-store"});
+const data=await response.json();if(!response.ok)throw Error(data.error);
+$("account").replaceChildren();
+for(const a of data.accounts){const option=document.createElement("option");option.value=a.id;option.textContent=a.platform+" · "+a.name+" ("+a.currency+")";$("account").append(option);}
+$("day").max=data.today;$("day").value=data.today;connected=true;$("connection").textContent="已连接 · 临时传图通道";
+if(!data.accounts.length){connected=false;notice("请先在电脑上添加一个账户，再刷新此页面。");}
+}catch(e){notice(e.message||"无法连接电脑，请重新扫码。");$("connection").textContent="等待重新连接";}controls();}
+function render(){const list=$("queue");list.replaceChildren();for(const f of files){const li=document.createElement("li");li.className="file";
+const img=document.createElement("img");img.className="thumb";img.src=f.preview;img.alt="";
+const text=document.createElement("div");const name=document.createElement("div");name.className="name";name.textContent=f.file.name;
+const status=document.createElement("div");status.className="state"+(f.sent?" done":f.failed?" error":"");status.textContent=f.status||"等待发送";f.element=status;
+text.append(name,status);li.append(img,text);if(!busy&&!f.sent){const remove=document.createElement("button");remove.className="remove";remove.textContent="移除";
+remove.onclick=()=>{files=files.filter(item=>item!==f);URL.revokeObjectURL(f.preview);render();};li.append(remove);}list.append(li);}controls();}
+$("files").onchange=()=>{if(busy)return;notice("");for(const file of $("files").files){
+if(file.size>30*1024*1024){notice("已跳过 "+file.name+"：文件超过 30 MB。");continue;}
+if(files.length>=30){notice("每次最多选择 30 张，请分批发送。");break;}
+files.push({file,preview:URL.createObjectURL(file),status:"等待发送",sent:false});}
+$("files").value="";render();};
+$("pick").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();if(!busy)$("files").click();}};
+function upload(item,account,day){return new Promise((resolve,reject)=>{const xhr=new XMLHttpRequest();
+xhr.open("POST","/api/upload?account_id="+encodeURIComponent(account)+"&date="+encodeURIComponent(day));
+xhr.setRequestHeader("X-Upload-Token",credential);xhr.setRequestHeader("Content-Type","application/octet-stream");xhr.timeout=60000;
+xhr.upload.onprogress=e=>{if(e.lengthComputable){item.status="传输中 "+Math.round(100*e.loaded/e.total)+"%";item.element.textContent=item.status;}};
+xhr.onload=()=>{let data;try{data=JSON.parse(xhr.responseText);}catch{reject(Error("电脑返回异常，请重试"));return;}
+if(xhr.status>=200&&xhr.status<300)resolve(data);else reject(Error(data.error||"上传失败"));};
+xhr.onerror=()=>reject(Error("连接中断，请检查 Wi‑Fi 后重试"));xhr.ontimeout=()=>reject(Error("传输超时，请重试"));xhr.send(item.file);});}
+$("clear").onclick=()=>{if(busy)return;for(const f of files.filter(f=>f.sent))URL.revokeObjectURL(f.preview);files=files.filter(f=>!f.sent);notice("");render();};
+$("send").onclick=async()=>{if(busy)return;if(!$("day").value){notice("请选择截图日期。");return;}busy=true;notice("");render();const account=$("account").value,day=$("day").value,destination=$("account").selectedOptions[0].textContent;let ok=0,failed=0;
+for(const item of files.filter(f=>!f.sent)){try{const result=await upload(item,account,day);item.sent=true;item.failed=false;item.status=(result.duplicate?"电脑已存在这张图，无需重复发送":"已送达电脑，等待核对")+" · "+destination+" · "+day;item.element.className="state done";ok++;}
+catch(e){item.failed=true;item.status=e.message;item.element.className="state error";failed++;}item.element.textContent=item.status;}
+busy=false;render();notice("本次已送达 "+ok+" 张"+(failed?"，"+failed+" 张未成功，可点击发送重试。":"。\n回到电脑，点击“查看收件箱”继续识别和核对。"));};
+// When changing destination, successful uploads remain visibly done; new files use the new destination.
+window.addEventListener("beforeunload",e=>{if(busy){e.preventDefault();e.returnValue="";}});
+connect();
+</script></body></html>

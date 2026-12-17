@@ -1,0 +1,102 @@
+/* Supplied stone-island reference; all words and amounts remain live HTML. */
+.home-page{max-width:none;padding:24px 24px 40px;container-type:inline-size;container-name:wealth-page}
+.home-page .hero{gap:16px;padding-bottom:6px}
+.home-page .hero h1{font-size:clamp(26px,2vw,32px);margin:0 0 6px}
+.home-page .net-worth strong{font-size:clamp(28px,2.2vw,38px)}
+.home-page .wealth-subtitle{margin:5px 0 0;font-size:12px}
+.home-page .truth-ribbon{font-size:11px;padding:7px 0;border-top:0}
+.home-page .cutoff-controls{padding:8px 0;border:0;border-bottom:1px solid #cfc5b650;border-radius:0;background:transparent;gap:20px}
+.home-page .hero-tools{margin-top:2px}
+.reference-map{position:relative;min-height:0;height:auto;aspect-ratio:1672/941;padding:0;overflow:visible;background:transparent;border-radius:0}
+.reference-map .panorama-landscape{object-fit:contain;border-radius:0;opacity:1;mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 89%,transparent 100%)}
+.reference-map .family-horizon{position:absolute;left:30%;right:25%;top:5%;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;gap:16px}
+.reference-map .family-person{min-width:0;gap:3px;text-decoration:none;position:relative;z-index:1}
+.reference-map .family-portrait{width:36px;height:36px;border:1px solid #d6cbb7;background:#fffcf3dc;box-shadow:none}
+.reference-map .family-portrait svg{width:18px;height:18px;color:#857c69}
+.reference-map .family-person b{font-size:12px;font-weight:500}.reference-map .family-person small{font-size:10px;line-height:1.5;background:transparent;max-width:100%;overflow-wrap:anywhere;text-align:center;color:#4f5d52}
+.reference-map .family-connection{position:absolute;left:10%;right:10%;top:-15px;width:auto;height:42px;border-top:1px dashed #bbab8a;pointer-events:none}
+.reference-map .wealth-zones,.reference-map .wealth-zone,.reference-map .zone-islands{display:contents;position:static;padding:0}
+.reference-map .wealth-zone>header{position:absolute;top:22%;width:26%;padding:0;min-height:0}
+.reference-map .zone-safety>header{left:3%}.reference-map .zone-life>header{left:38%}.reference-map .zone-growth>header{left:72%}
+.reference-map .wealth-zone h2{font-size:clamp(18px,1.6vw,27px);margin:0 0 3px}
+.reference-map .wealth-zone p{font-size:11px;line-height:1.5}
+.reference-map .wealth-zone .wealth-hotspot{position:absolute;left:var(--node-x)!important;top:var(--node-y)!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:10%;min-height:84px;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:2px 3px;text-align:center;background:transparent;border:0;border-radius:50%;cursor:pointer;color:#2e463b;z-index:1}
+.reference-map .node-icon{width:25px;height:25px;flex:none;border:1px solid #ab93766b;border-radius:50%;background:#fffaf070;display:grid;place-items:center;box-shadow:none}
+.reference-map .node-icon svg{width:16px;height:16px}
+.reference-map .node-copy{max-width:100%;background:transparent;border-radius:0;box-shadow:none;backdrop-filter:none;line-height:1.4;padding:0;white-space:normal;overflow-wrap:anywhere}
+.reference-map .node-copy b{font-family:'Noto Serif SC',serif;font-size:clamp(12px,.85cqw,15px);line-height:1.4;font-weight:600}
+.reference-map .node-copy small{font-size:clamp(12px,.8cqw,14px);margin:0;line-height:1.4;font-variant-numeric:tabular-nums}
+.reference-map .node-copy em{font-size:10px;margin-top:1px;line-height:1.4;color:#465447;letter-spacing:.035em}
+.reference-map .wealth-zone [data-wealth-key="gold"],.reference-map .wealth-zone [data-wealth-key="camera_gear"]{width:7%}
+.reference-map .wealth-hotspot:hover .node-copy,.reference-map .wealth-hotspot.selected .node-copy{background:transparent}
+.reference-map .wealth-hotspot:hover .node-icon,.reference-map .wealth-hotspot.selected .node-icon{transform:none;box-shadow:0 0 0 3px #c69c4330;border-color:#ac8435}
+.reference-map .wealth-hotspot:focus-visible{outline:3px solid #2f6557;outline-offset:3px}
+.reference-map .map-caption{position:absolute;bottom:2%;left:12%;right:12%;font-size:11px;line-height:1.7;background:transparent;border-radius:0;padding:0;margin:0;overflow-wrap:anywhere;color:#4f6257}
+.reference-detail{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;border-radius:0;padding:22px 8px 24px;gap:18px 28px;margin-top:4px;box-shadow:none;border:0;border-top:1px solid #a99c8035;background:transparent}
+.reference-detail .selected-wealth{align-items:start}.reference-detail .detail-symbol{width:40px;height:40px}.reference-detail .detail-symbol svg{width:22px;height:22px}
+.reference-detail h2{font-size:21px;margin:0}.reference-detail .selected-wealth p{font-size:12px;line-height:1.7;margin:6px 0;max-width:48ch}
+.reference-detail .selected-evidence{min-width:0}.reference-detail .selected-evidence>span{font-size:12px;color:#52645b}
+.reference-detail .detail-amount{font-size:25px;margin:5px 0 12px}
+.reference-detail dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.reference-detail .wealth-detail-actions{grid-column:auto;display:flex;flex-direction:column;align-items:stretch;justify-content:start;border:0;padding:0;gap:8px}
+.reference-detail .wealth-detail-actions>a{justify-content:center}
+.selection-planning-fields{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:9px 24px;border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:#536457}
+.selection-planning-fields small{flex-basis:100%;line-height:1.6}
+.app-shell:has(.home-page) .topbar{min-height:62px;padding:8px 24px}
+.top-actions .reference-action{font-size:12px;min-height:36px;border-radius:18px;padding:0 11px}
+.app-shell:has(.home-page) .top-actions{justify-content:flex-end;gap:7px}
+.topbar{height:auto;min-height:70px;flex-wrap:wrap;gap:10px;padding-top:10px;padding-bottom:10px}.top-actions{flex-wrap:wrap;min-width:0;max-width:100%}
+/* Large values or magnification reflow rather than hiding text or shrinking it away. */
+@media(min-width:1200px){.app-shell:has(.home-page) .sidebar{width:104px}.app-shell:has(.home-page) .main-frame{margin-left:104px}}
+@media(max-width:1199px){
+ .reference-map{aspect-ratio:auto;min-height:610px;padding:12px 10px 48px}
+ .reference-map .panorama-landscape{object-fit:cover;opacity:.58}
+ .reference-map .family-horizon{position:relative;inset:auto;max-width:720px;margin:0 auto 24px;min-height:80px}
+ .reference-map .wealth-zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+ .reference-map .wealth-zone{display:block;min-width:0}.reference-map .wealth-zone>header{position:static;width:100%;margin:0 0 20px}
+ .reference-map .zone-islands{display:grid;gap:20px}
+ .reference-map .wealth-zone .wealth-hotspot{position:relative;top:auto!important;left:auto!important;transform:none!important;width:100%;min-height:118px;padding:8px}
+ .reference-map .node-copy{background:transparent;padding:5px 8px}.reference-map .node-copy b{font-size:15px}.reference-map .node-copy small{font-size:14px}.reference-map .node-copy em{font-size:11px}
+ .reference-map .map-caption{position:static;margin:16px 0 0}.reference-detail{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.reference-detail .wealth-detail-actions{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}
+}
+.reference-map.expanded-readability{aspect-ratio:auto;min-height:610px;padding:12px 10px 48px}
+.reference-map.expanded-readability .panorama-landscape{object-fit:cover;opacity:.58}
+.reference-map.expanded-readability .family-horizon{position:relative;inset:auto;max-width:720px;margin:0 auto 24px;min-height:80px}
+.reference-map.expanded-readability .wealth-zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.reference-map.expanded-readability .wealth-zone{display:block;min-width:0}.reference-map.expanded-readability .wealth-zone>header{position:static;width:100%;margin:0 0 20px}
+.reference-map.expanded-readability .zone-islands{display:grid;gap:20px}
+.reference-map.expanded-readability .wealth-zone .wealth-hotspot{position:relative;top:auto!important;left:auto!important;transform:none!important;width:100%;min-height:140px;padding:8px}
+.reference-map.expanded-readability .node-copy{background:transparent;padding:5px 8px}.reference-map.expanded-readability .node-copy b{font-size:15px}.reference-map.expanded-readability .node-copy small{font-size:14px}.reference-map.expanded-readability .node-copy em{font-size:11px}
+.reference-map.expanded-readability .map-caption{position:static;margin:16px 0 0}
+@container wealth-page (max-width:1200px){
+ .reference-map{aspect-ratio:auto;min-height:610px;padding:12px 10px 16px}
+ .reference-map .panorama-landscape{object-fit:cover;opacity:.58}
+ .reference-map .family-horizon{position:relative;inset:auto;max-width:720px;margin:0 auto 24px;min-height:80px}
+ .reference-map .wealth-zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+ .reference-map .wealth-zone{display:block;min-width:0}.reference-map .wealth-zone>header{position:static;width:100%;margin:0 0 20px}
+ .reference-map .zone-islands{display:grid;gap:20px}
+ .reference-map .wealth-zone .wealth-hotspot{position:relative;top:auto!important;left:auto!important;transform:none!important;width:100%;min-height:118px;padding:8px}
+ .reference-map .node-copy{background:transparent;padding:5px 8px}.reference-map .node-copy b{font-size:15px}.reference-map .node-copy small{font-size:14px}.reference-map .node-copy em{font-size:11px}
+ .reference-map .map-caption{position:static;margin:16px 0 0}
+ .home-page .hero-tools{flex-basis:100%}.home-page .cutoff-controls{flex:1;min-width:0}
+ .reference-detail{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.reference-detail .wealth-detail-actions{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}
+}
+@container wealth-page (max-width:650px){
+ .reference-map .wealth-zones{grid-template-columns:minmax(0,1fr);gap:28px}
+ .reference-map .zone-islands{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .reference-map .family-horizon{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.reference-map .family-connection{display:none}
+ .reference-detail{grid-template-columns:minmax(0,1fr)}.reference-detail .wealth-detail-actions{flex-direction:column}
+ .home-page .cutoff-controls{display:grid;grid-template-columns:minmax(0,1fr)}.home-page .cutoff-controls input{width:100%}
+}
+@container wealth-page (max-width:320px){.reference-map .zone-islands{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:767px){
+ .home-page{padding:20px 18px 32px}.home-page .hero h1{font-size:30px}.home-page .cutoff-controls{width:100%;padding:10px}.home-page .cutoff-controls input{width:100%}
+ .reference-map .family-horizon{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.reference-map .family-connection{display:none}
+ .reference-map .wealth-zones,.reference-map.expanded-readability .wealth-zones{grid-template-columns:minmax(0,1fr);gap:28px}
+ .reference-map .zone-islands,.reference-map.expanded-readability .zone-islands{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .reference-map .wealth-zone .wealth-hotspot{width:100%;grid-column:auto;min-height:135px}
+ .reference-map .wealth-zone h2{font-size:24px}.reference-map .panorama-landscape{opacity:.5}.reference-map .map-caption{font-size:11px}
+ .reference-detail{grid-template-columns:minmax(0,1fr);padding:20px 18px}.reference-detail .wealth-detail-actions{flex-direction:column}
+ .app-shell:has(.home-page) .topbar{padding:10px 18px}.app-shell:has(.home-page) .top-actions{width:100%;justify-content:flex-start}
+}
+@media(max-width:359px){.reference-map .zone-islands,.reference-map.expanded-readability .zone-islands{grid-template-columns:minmax(0,1fr)}}

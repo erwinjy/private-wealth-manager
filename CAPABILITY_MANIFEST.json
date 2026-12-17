@@ -1,0 +1,792 @@
+{
+  "product_version": "PrivateWealthManager-1.0-RC3",
+  "architecture_version": "PWOS-ARCH-2.4",
+  "generated_at": "2026-09-08T07:26:50Z",
+  "source_tree_sha256": "93B894DAFC3FCA2CBC9B6811B9B6336329185793EC2DC214230E400104659A66",
+  "generation_basis": {
+    "source_probes": true,
+    "packaged_runtime_present": true,
+    "test_evidence_gate": true,
+    "future_stage_capabilities_default_false": true
+  },
+  "capabilities": [
+    {
+      "capability_id": "core.accounts",
+      "code_present": true,
+      "packaged": true,
+      "enabled": true,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "READY",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "core.ledger",
+      "code_present": true,
+      "packaged": true,
+      "enabled": true,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "READY",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "core.fund_flow",
+      "code_present": true,
+      "packaged": true,
+      "enabled": true,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "READY",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "core.receivables_payables",
+      "code_present": true,
+      "packaged": true,
+      "enabled": true,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "READY",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "core.liabilities",
+      "code_present": true,
+      "packaged": true,
+      "enabled": true,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "READY",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "core.financial_truth",
+      "code_present": true,
+      "packaged": true,
+      "enabled": true,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "READY",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "core.data_quality",
+      "code_present": true,
+      "packaged": true,
+      "enabled": true,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "READY",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "core.reconciliation",
+      "code_present": true,
+      "packaged": true,
+      "enabled": true,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "READY",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "core.household",
+      "code_present": true,
+      "packaged": true,
+      "enabled": true,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "READY",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "core.portfolio",
+      "code_present": true,
+      "packaged": true,
+      "enabled": true,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "READY",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "core.ips",
+      "code_present": true,
+      "packaged": true,
+      "enabled": true,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "READY",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "core.risk",
+      "code_present": true,
+      "packaged": true,
+      "enabled": true,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "READY",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "core.decision_policy",
+      "code_present": true,
+      "packaged": true,
+      "enabled": true,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "READY",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "core.correction",
+      "code_present": true,
+      "packaged": true,
+      "enabled": true,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "READY",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "core.audit",
+      "code_present": true,
+      "packaged": true,
+      "enabled": true,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "READY",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "import.alipay",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "import.wechat",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "import.bank",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "import.card",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "import.email",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "import.ocr",
+      "code_present": true,
+      "packaged": true,
+      "enabled": true,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "READY",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "import.file",
+      "code_present": true,
+      "packaged": true,
+      "enabled": true,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "READY",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "import.phone_receive",
+      "code_present": true,
+      "packaged": true,
+      "enabled": true,
+      "tested": true,
+      "platform": [
+        "windows",
+        "android"
+      ],
+      "health": "READY",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "planning.recurring",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "planning.goals",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "planning.cashflow",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "planning.budget",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "protection.insurance",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "user.attention",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "performance.returns",
+      "code_present": true,
+      "packaged": true,
+      "enabled": true,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "READY",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "reports.household",
+      "code_present": true,
+      "packaged": true,
+      "enabled": true,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "READY",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "investment.corporate_actions",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "investment.fixed_income_risk",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "tax.basic",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "market.cn",
+      "code_present": true,
+      "packaged": true,
+      "enabled": false,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "DISABLED_BY_DEFAULT_OR_PROVIDER_REQUIRED",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "market.fx",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "market.gold",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "market.fund_nav",
+      "code_present": true,
+      "packaged": true,
+      "enabled": false,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "DISABLED_BY_DEFAULT_OR_PROVIDER_REQUIRED",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "market.global_index",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "market.fixed_income",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "market.fund_holdings",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "market.corporate_actions",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "research.web",
+      "code_present": true,
+      "packaged": true,
+      "enabled": false,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "DISABLED_BY_DEFAULT_OR_PROVIDER_REQUIRED",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "real_asset.shell",
+      "code_present": true,
+      "packaged": true,
+      "enabled": true,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "READY",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "real_asset.property",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "real_asset.vehicle",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "real_asset.camera",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "ai.gateway",
+      "code_present": true,
+      "packaged": true,
+      "enabled": false,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "DISABLED_BY_DEFAULT_OR_PROVIDER_REQUIRED",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "ai.conversational_correction",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "ai.learning",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "client.react",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "server.nas",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "ui.wealth_map",
+      "code_present": true,
+      "packaged": true,
+      "enabled": true,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "READY",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "ui.command_palette",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "ui.financial_inbox",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "ui.phone_receive",
+      "code_present": true,
+      "packaged": true,
+      "enabled": true,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "READY",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "ui.command_center",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "ui.ai_drawer_shell",
+      "code_present": true,
+      "packaged": true,
+      "enabled": true,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "READY",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "ui.ai_drawer_active",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "ui.correction_flow",
+      "code_present": true,
+      "packaged": true,
+      "enabled": true,
+      "tested": true,
+      "platform": [
+        "windows"
+      ],
+      "health": "READY",
+      "last_verified_at": "2026-09-08T07:26:50Z"
+    },
+    {
+      "capability_id": "ui.offline_readonly",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "data.portable_export",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "security.web",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "security.data_at_rest",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "security.key_management",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "ops.observability",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "ops.capacity_budget",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    },
+    {
+      "capability_id": "ops.disaster_recovery",
+      "code_present": false,
+      "packaged": false,
+      "enabled": false,
+      "tested": false,
+      "platform": [
+        "future-stage"
+      ],
+      "health": "NOT_IMPLEMENTED_S00"
+    }
+  ]
+}

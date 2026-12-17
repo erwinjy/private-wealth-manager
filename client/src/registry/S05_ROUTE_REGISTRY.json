@@ -1,0 +1,23 @@
+{
+  "candidate": "PrivateWealthManager-1.0-RC16",
+  "schema": 14,
+  "routes": [
+    {"path":"/","label":"首页","capability":"ui.wealth_map","mode":"ACTIVE","top_level":true},
+    {"path":"/assets","label":"资产","mode":"ACTIVE","top_level":true},
+    {"path":"/planning","label":"规划","mode":"FUTURE_STAGE_SHELL","top_level":true},
+    {"path":"/accounts","capability":"core.accounts","mode":"ACTIVE_SECONDARY"},
+    {"path":"/accounts/:accountId","capability":"core.accounts","mode":"ACTIVE_SECONDARY"},
+    {"path":"/ledger","label":"账本","capability":"core.ledger","mode":"ACTIVE","top_level":true},
+    {"path":"/transactions/:transactionId","capability":"core.ledger","mode":"ACTIVE_WITH_CONTRACT_GAP"},
+    {"path":"/liabilities","capability":"api.liabilities","mode":"ACTIVE_SECONDARY"},
+    {"path":"/liabilities/:liabilityId","capability":"api.liability_detail","mode":"ACTIVE_SECONDARY"},
+    {"path":"/attention","capability":"core.reconciliation","mode":"ACTIVE"},
+    {"path":"/inbox","capability":"api.inbox","mode":"ACTIVE_SECONDARY"},
+    {"path":"/inbox/phone","capability":"api.inbox_receive_session","mode":"ACTIVE_SECONDARY"},
+    {"path":"/inbox/items/:itemId","capability":"api.inbox","mode":"ACTIVE_SECONDARY"},
+    {"path":"/reports","label":"报告","mode":"FUTURE_STAGE_SHELL","top_level":true},
+    {"path":"/family","label":"家庭","mode":"FUTURE_STAGE_SHELL","top_level":true},
+    {"path":"/real-assets","capability":"real_asset.shell","mode":"FUTURE_STAGE_SHELL"},
+    {"path":"/settings","label":"设置","mode":"SHELL","top_level":true}
+  ]
+}

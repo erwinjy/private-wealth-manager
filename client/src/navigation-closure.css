@@ -1,0 +1,6 @@
+/* Keep every navigation control reachable without clipping at short viewports. */
+.command-dialog { max-height:calc(100dvh - 16vh - 16px); display:flex; flex-direction:column; min-height:0; }
+.command-dialog>label,.command-dialog>small { flex-shrink:0; }
+.command-dialog>div { min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable; }
+.command-dialog input { min-width:0; }
+@media(max-height:600px) { .dialog-backdrop { padding-top:16px; } .command-dialog { max-height:calc(100dvh - 32px); } }

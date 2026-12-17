@@ -1,0 +1,57 @@
+/* Reference composition: text is in flow, never painted into the artwork. */
+body:has(.home-page){min-width:0}
+.home-page{max-width:1700px;padding:24px clamp(18px,3vw,48px) 44px}
+.app-shell:has(.home-page) .topbar{position:relative;min-height:70px;height:auto;flex-wrap:wrap;gap:12px;padding-top:12px;padding-bottom:12px}
+.app-shell:has(.home-page) .top-actions{flex-wrap:wrap}
+.app-shell:has(.home-page) .sidebar{overflow-y:auto}
+.home-page .hero{gap:24px;padding-bottom:12px;flex-wrap:wrap;align-items:start}
+.wealth-heading{min-width:0;flex:1 1 330px}
+.home-page .hero h1{font-size:clamp(30px,3vw,44px);letter-spacing:.02em;line-height:1.25;margin:0 0 14px}
+.net-worth-label{font-size:13px;color:#52645b}
+.home-page .net-worth{gap:12px;min-width:0;margin-top:7px}
+.home-page .net-worth strong{font-family:Georgia,'Noto Serif SC',serif;font-size:clamp(30px,3.7vw,58px);font-weight:600;letter-spacing:-.02em;overflow-wrap:anywhere;max-width:100%;font-variant-numeric:tabular-nums;line-height:1.2}
+.wealth-subtitle{font-size:13px;color:#52645b;margin:13px 0 0;line-height:1.7}
+.home-page .hero-tools{margin-top:4px;min-width:0;max-width:100%;flex-wrap:wrap}
+.home-page .cutoff-controls{min-width:0;flex-wrap:wrap;max-width:100%;background:transparent;border:0;padding:0;gap:10px 18px}
+.home-page .cutoff-controls label{font-size:12px;min-width:0}
+.home-page .cutoff-controls input{width:230px;max-width:100%;font-size:12px;border-bottom:1px solid var(--line);border-radius:0;padding:7px 0}
+.home-page .truth-ribbon{flex-wrap:wrap;overflow:visible;gap:8px 18px;padding:12px 0;font-size:12px;line-height:1.5}
+.home-page .truth-ribbon span{min-width:0;overflow-wrap:anywhere}.home-page .truth-ribbon svg{flex:none}
+.wealth-map{height:auto;min-height:550px;overflow:visible;border-radius:0;background:transparent;padding:0 12px 22px;isolation:isolate}
+.panorama-landscape{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:-1;border-radius:12px;opacity:1}
+.family-horizon{position:relative;display:flex;align-items:center;justify-content:center;padding:10px 0 16px;min-height:115px;gap:16px;flex-wrap:wrap}
+.family-person{display:grid;justify-items:center;gap:4px;min-width:100px;color:#314b42}
+.family-portrait{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#fffcf3;border:3px solid #fff;box-shadow:0 3px 12px #59706020}
+.family-portrait svg{width:24px;height:24px}.family-person b{font-size:13px}.family-person small{font-size:12px;background:#fbf7ed;color:#4e6258;padding:2px 4px}
+.family-connection{width:130px;height:38px;border-top:1px dashed #918a77;border-radius:50%;align-self:center;pointer-events:none}
+.wealth-zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;position:relative}
+.wealth-zone{min-width:0}.wealth-zone>header{text-align:center;padding:0 4px 10px;min-height:72px}
+.wealth-zone h2{font-family:'Noto Serif SC',serif;font-size:clamp(20px,2vw,29px);margin:0 0 5px;color:#315b48}
+.wealth-zone p{font-size:13px;line-height:1.6;margin:0;color:#4c5b4f}
+.zone-life h2{color:#785434}.zone-growth h2{color:#355a73}
+.zone-islands{display:grid;gap:12px;align-content:start}
+.zone-life .zone-islands{padding-top:55px}.zone-safety .zone-islands{padding-top:18px}
+.map-node{position:relative;inset:auto!important;transform:none!important;width:100%;min-width:0;min-height:142px;display:grid;align-content:center;justify-items:center;gap:5px;text-align:center;padding:30px 16px 16px;z-index:1;isolation:isolate;border-radius:40% 44% 30% 30%;color:#273c33}
+/* Override legacy nth-of-type mobile offsets, not merely the base selector. */
+.wealth-map .wealth-zone .map-node{top:auto!important;right:auto!important;bottom:auto!important;left:auto!important}
+.island-paper{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;filter:drop-shadow(0 7px 6px #6d7a6225)}
+.island-paper path{fill:#fffaf0;stroke:#d8d7bd;stroke-width:1.5}
+.map-node.selected .island-paper{filter:drop-shadow(0 0 8px #c39944aa)}.map-node.selected .island-paper path{stroke:#b38a3a;stroke-width:2.5}
+.node-icon{width:auto;height:auto;border:0;border-radius:0;background:transparent;box-shadow:none;transition:none}.node-icon svg{width:25px;height:25px}
+.map-node:hover .node-icon,.map-node:focus-visible .node-icon,.map-node.selected .node-icon{transform:none;box-shadow:none}
+.map-node:hover .island-paper path{fill:#fffcf5}
+.node-copy{min-width:0;max-width:100%;padding:0 2px;background:transparent;box-shadow:none;backdrop-filter:none;white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+.node-copy b{font-family:'Noto Serif SC',serif;font-size:17px;font-weight:600;line-height:1.45}.node-copy small{font-size:16px;font-variant-numeric:tabular-nums;margin-top:2px}.node-copy em{font-size:12px;color:#4d5c52;line-height:1.45;margin-top:3px}
+.map-caption{position:static;font-size:12px;line-height:1.7;color:#42594e;margin:16px 0 0;text-align:center;background:#f6f2e9e8;padding:4px 8px;display:block}
+.wealth-detail{position:relative;display:grid;grid-template-columns:minmax(230px,.9fr) minmax(0,2fr);gap:22px 30px;padding:26px 30px;border-radius:24px;background:#fffcf4;box-shadow:0 12px 40px #625c4014;min-width:0;margin-top:4px}
+.selected-wealth{display:flex;gap:16px;align-items:center;min-width:0}.selected-wealth>div{min-width:0}
+.detail-symbol{width:64px;height:64px;flex:none;border-radius:50%;display:grid;place-items:center;background:#f1eadc;color:#5e674f}.detail-symbol svg{width:30px;height:30px}
+.wealth-detail h2{font-family:'Noto Serif SC',serif;font-size:24px;line-height:1.5;overflow-wrap:anywhere}.wealth-detail .detail-amount{font-size:25px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.5;max-width:100%}
+.wealth-detail dl{min-width:0;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-content:center}.wealth-detail dt{font-size:12px;line-height:1.5}.wealth-detail dd{font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.wealth-detail-actions{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;border-top:1px solid var(--line);padding-top:12px;min-width:0}
+.wealth-detail-actions a{display:inline-flex;align-items:center;gap:6px;min-height:44px;line-height:1.6;text-decoration:none;font-size:14px}.wealth-detail-actions svg{width:17px;flex:none}
+.wealth-detail-actions>span{font-size:12px;color:#596459;line-height:1.6;overflow-wrap:anywhere}.wealth-detail .unavailable-note{grid-column:1/-1;margin:0;line-height:1.7}
+@media(min-width:1200px){.app-shell:has(.home-page) .sidebar{width:112px;padding:20px 8px 14px}.app-shell:has(.home-page) .brand{justify-content:center;padding:0 0 20px}.app-shell:has(.home-page) .brand>div{display:none}.app-shell:has(.home-page) .sidebar nav a{flex-direction:column;justify-content:center;gap:5px;min-height:64px;padding:7px 4px}.app-shell:has(.home-page) .sidebar nav a i{margin-left:0}.app-shell:has(.home-page) .main-frame{margin-left:112px}.app-shell:has(.home-page) .secondary-nav{padding:12px 4px 0}.app-shell:has(.home-page) .ai-entry{flex-wrap:wrap;gap:5px;padding:10px 5px;font-size:12px}.app-shell:has(.home-page) .ai-entry small{margin:0}.app-shell:has(.home-page) .sidebar footer{padding:12px 4px 0;overflow-wrap:anywhere}}
+@media(max-width:1199px){.home-page .hero{display:flex}.home-page .wealth-detail{grid-template-columns:minmax(0,1fr)}.wealth-detail dl{grid-template-columns:repeat(2,minmax(0,1fr))}.wealth-map{min-height:0}.wealth-zones{gap:8px}.node-copy b{font-size:16px}}
+@media(max-width:767px){.wealth-heading{flex-basis:100%}.home-page .hero h1{font-size:32px}.home-page .net-worth strong{font-size:36px}.home-page .hero-tools{width:100%;display:flex;align-items:end}.home-page .cutoff-controls{flex:1;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.home-page .cutoff-controls label+label{margin-top:0}.home-page .hero-tools>.icon-button{margin:0;flex:none}.wealth-map{padding:0 0 18px}.wealth-zones{grid-template-columns:minmax(0,1fr);gap:22px}.wealth-zone>header{min-height:0;padding:0 0 10px}.zone-islands{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.zone-life .zone-islands,.zone-safety .zone-islands{padding:0}.map-node{width:100%;min-height:152px;padding:29px 12px 18px}.zone-growth .map-node:last-child{grid-column:1/-1;width:calc(50% - 5px);justify-self:center}.family-horizon{gap:8px}.family-connection{width:54px}.panorama-landscape{opacity:.63}.node-copy b{font-size:16px}.node-copy small{font-size:15px}.node-copy em{font-size:12px}.wealth-detail{padding:22px 18px;margin-top:0;padding-bottom:max(22px,env(safe-area-inset-bottom))}.detail-symbol{width:48px;height:48px}.selected-wealth{gap:12px}.wealth-detail-actions{gap:6px 18px}.home-page .truth-ribbon .attention{margin-left:0}}
+@media(max-width:359px){.zone-islands{grid-template-columns:minmax(0,1fr)}.zone-growth .map-node:last-child{grid-column:auto;width:100%}.wealth-detail dl{grid-template-columns:minmax(0,1fr)}}
